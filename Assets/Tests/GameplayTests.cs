@@ -219,16 +219,15 @@ public class GameplayTests
     {
         yield return LoadMission(0);
         GameManager.Instance.CollectCoin();
-        int before = GameManager.Instance.Score;
         Rigidbody2D body = Object.FindFirstObjectByType<VehicleController>().GetComponent<Rigidbody2D>();
         Obstacle rock = Object.FindObjectsByType<Obstacle>(FindObjectsSortMode.None).Where(o => o.name == "Rock").OrderBy(o => o.transform.position.x).First();
-        body.transform.position = rock.transform.position + new Vector3(-4f, 1.4f);
+        body.transform.position = new Vector3(rock.transform.position.x - 4f, GameManager.Instance.Track.GetHeight(rock.transform.position.x - 4f) + 1.4f);
         yield return new WaitForFixedUpdate();
         Press(Key.D);
         yield return new WaitForSeconds(2f);
         Press();
-        Debug.Log($"TEST obstacle: rock x={rock.transform.position.x:0.0} jeep x={body.position.x:0.0} state={GameManager.Instance.State} coins={GameManager.Instance.Coins} score={GameManager.Instance.Score}");
-        Assert.AreEqual(before - GameManager.Instance.Mission.obstaclePenalty, GameManager.Instance.Score);
+        MissionConfig mission = GameManager.Instance.Mission;
+        Assert.AreEqual(GameManager.Instance.Coins * mission.coinValue - mission.obstaclePenalty, GameManager.Instance.Score);
     }
 
     [UnityTest, Timeout(60000)]
