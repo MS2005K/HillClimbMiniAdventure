@@ -52,5 +52,5 @@ for b, ch in enumerate(chords):
         h = lowpass(rng.standard_normal(int(R * .06)), 2); put(m, (h - lowpass(h, 6)) * np.exp(-60 * t(.06)) * .22, s + (q + .5) * beat, True)
         x = t(.18); put(m, np.sin(2 * np.pi * np.cumsum(110 * np.exp(-28 * x) + 42) / R) * np.exp(-16 * x) * .7, s + q * beat, True)
 for i, n in enumerate(lead):
-    if n: put(m, tone(note(n), .32, "tri", 6) * .5 + tone(note(n) * 2, .2, "sin", 12) * .1, i * beat / 2, True)
+    if n: put(m, tone(note(n), .32, "tri", 6) * .5 + tone(note(n) * 2, .32, "sin", 12) * .1, i * beat / 2, True)
 save("Music", m, .6)

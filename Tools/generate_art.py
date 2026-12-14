@@ -291,7 +291,6 @@ def ui():
     icon("Retry", retry)
     def lock(a):
         a.d.arc([36 * S, 14 * S, 92 * S, 78 * S], 180, 360, fill=W, width=12 * S); a.rr(36, 44, 48, 64, 1, W); a.rr(80, 44, 92, 64, 1, W); a.rr(24, 58, 104, 112, 12, W); a.circ(64, 80, 8, INK); a.rr(60, 82, 68, 98, 3, INK)
-    icon("Lock", lock)
     def flag(a): a.rr(28, 14, 40, 116, 5, W); a.poly([(42, 20), (106, 40), (42, 66)], W)
     icon("Flag", flag)
     def pedal(name, col, left):
