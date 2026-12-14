@@ -269,4 +269,42 @@ public class GameplayTests
         yield return WaitForScene(GameSession.GameplayScene);
         Assert.AreEqual("Mountain Adventure", GameManager.Instance.Mission.missionName);
     }
+
+    /// Moves a simulated mouse onto the button and clicks, exactly like a player does.
+    private static IEnumerator MouseClick(Mouse mouse, string buttonName)
+    {
+        Button button = Object.FindObjectsByType<Button>(FindObjectsSortMode.None).First(b => b.name == buttonName);
+        Vector2 position = Camera.main.WorldToScreenPoint(button.transform.position);
+        InputSystem.QueueStateEvent(mouse, new MouseState { position = position });
+        yield return null;
+        yield return null;
+        InputSystem.QueueStateEvent(mouse, new MouseState { position = position }.WithButton(MouseButton.Left));
+        yield return null;
+        yield return null;
+        InputSystem.QueueStateEvent(mouse, new MouseState { position = position });
+        yield return null;
+        yield return null;
+    }
+
+    [UnityTest, Timeout(90000)]
+    public IEnumerator MouseClicks_WorkInEveryScene()
+    {
+        Mouse mouse = InputSystem.AddDevice<Mouse>("TestMouse");
+        SceneManager.LoadScene(GameSession.MenuScene);
+        yield return WaitForScene(GameSession.MenuScene);
+        GameSession.MissionIndex = 0;
+        yield return MouseClick(mouse, "PLAYButton");
+        yield return WaitForScene(GameSession.GameplayScene);
+        GameSession.MissionIndex = 0;
+        GameManager.Instance.CompleteMission();
+        yield return WaitForScene(GameSession.ResultScene);
+        yield return new WaitForSeconds(2f);
+        yield return MouseClick(mouse, "NEXTButton");
+        yield return WaitForScene(GameSession.GameplayScene);
+        GameManager.Instance.FailMission("Test");
+        yield return WaitForScene(GameSession.ResultScene);
+        yield return MouseClick(mouse, "MAINMENUButton");
+        yield return WaitForScene(GameSession.MenuScene);
+        InputSystem.RemoveDevice(mouse);
+    }
 }
