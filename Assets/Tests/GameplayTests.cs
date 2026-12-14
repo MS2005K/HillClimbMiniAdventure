@@ -227,6 +227,7 @@ public class GameplayTests
         Press(Key.D);
         yield return new WaitForSeconds(2f);
         Press();
+        Debug.Log($"TEST obstacle: rock x={rock.transform.position.x:0.0} jeep x={body.position.x:0.0} state={GameManager.Instance.State} coins={GameManager.Instance.Coins} score={GameManager.Instance.Score}");
         Assert.AreEqual(before - GameManager.Instance.Mission.obstaclePenalty, GameManager.Instance.Score);
     }
 

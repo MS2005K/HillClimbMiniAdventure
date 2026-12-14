@@ -5377,7 +5377,7 @@ MonoBehaviour:
     m_Bits: 1280
   forwardSpeed: 1700
   reverseSpeed: 700
-  motorTorque: 30
+  motorTorque: 40
   centerOfMass: {x: 0.05, y: -0.35}
   airTorque: 55
   maxSpinSpeed: 200

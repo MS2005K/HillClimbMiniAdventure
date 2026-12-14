@@ -109,7 +109,7 @@ public static partial class ProjectAuthoring
         {
             var g = (GameObject)PrefabUtility.InstantiatePrefab(cardPrefab, ms); g.name = "MissionCard" + (i + 1); ((RectTransform)g.transform).anchoredPosition = new Vector2((i - 1) * 560, 8);
             Set(g.GetComponent<MissionCard>(), "mission", missions[i], "missionIndex", i); g.transform.Find("DifficultyPill").GetComponent<Image>().color = pill[i];
-            var b = Btn(g.transform, "START", cols[i], BC, 0, 56, 300, 100, null, "Play"); UnityEventTools.AddIntPersistentListener(b.onClick, ctl.PlayMission, i);
+            var b = Btn(g.transform, "START", cols[i], BC, 0, 62, 280, 84, null, "Play"); UnityEventTools.AddIntPersistentListener(b.onClick, ctl.PlayMission, i);
         }
         Btn(ms, "MAIN MENU", "Blue", BC, -230, 84, 400, 110, ctl.ShowMain, "Home"); Btn(ms, "HOW TO PLAY", "Orange", BC, 230, 84, 400, 110, ctl.ShowHowToPlay);
 

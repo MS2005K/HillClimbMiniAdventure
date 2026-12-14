@@ -22,7 +22,7 @@ public class VehicleController : MonoBehaviour
     [Tooltip("Top wheel speed in degrees per second.")]
     [SerializeField] private float forwardSpeed = 1700f;
     [SerializeField] private float reverseSpeed = 700f;
-    [SerializeField] private float motorTorque = 30f;
+    [SerializeField] private float motorTorque = 40f;
     [Tooltip("A low centre of mass keeps the jeep stable on steep hills.")]
     [SerializeField] private Vector2 centerOfMass = new Vector2(0.05f, -0.35f);
 
@@ -81,7 +81,8 @@ public class VehicleController : MonoBehaviour
         if (DriveInput > 0f) wheelSpeed = forwardSpeed;
         if (DriveInput < 0f) wheelSpeed = -reverseSpeed;
 
-        JointMotor2D motor = new JointMotor2D { motorSpeed = wheelSpeed, maxMotorTorque = motorTorque };
+        // Wheels roll to the right when they turn clockwise, which is a negative angle in Unity.
+        JointMotor2D motor = new JointMotor2D { motorSpeed = -wheelSpeed, maxMotorTorque = motorTorque };
         rearWheelJoint.motor = motor;
         frontWheelJoint.motor = motor;
         rearWheelJoint.useMotor = useMotor;

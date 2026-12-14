@@ -1,10 +1,14 @@
 using UnityEngine;
 
-/// A rock or crate. A hard hit costs score, shakes the camera and plays a bump sound.
+/// A rock or crate. A hard hit costs score, shakes the camera and plays a bump sound. Crates also break.
 public class Obstacle : MonoBehaviour
 {
     [SerializeField] private float hardHitSpeed = 2.5f;
     [SerializeField] private float timeBetweenHits = 1f;
+
+    [Tooltip("Crates break into pieces, rocks stay in place.")]
+    [SerializeField] private bool breakable;
+    [SerializeField] private GameObject breakEffect;
 
     private float nextHitTime;
 
@@ -17,5 +21,9 @@ public class Obstacle : MonoBehaviour
         nextHitTime = Time.time + timeBetweenHits;
         GameManager.Instance.HitObstacle();
         AudioManager.Play(AudioManager.Sound.Bump);
+
+        if (!breakable) return;
+        Destroy(Instantiate(breakEffect, transform.position, Quaternion.identity), 1f);
+        Destroy(gameObject);
     }
 }

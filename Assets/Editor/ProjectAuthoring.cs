@@ -96,6 +96,7 @@ public static partial class ProjectAuthoring
             else if (v is LayerMask m) p.intValue = m.value;
             else if (v is int n) { if (p.propertyType == SerializedPropertyType.Enum) p.enumValueIndex = n; else p.intValue = n; }
             else if (v is float f) p.floatValue = f;
+            else if (v is bool bo) p.boolValue = bo;
             else if (v is string s) p.stringValue = s;
             else if (v is Gradient gr) p.gradientValue = gr;
             else if (v is Vector2 vv) p.vector2Value = vv;
@@ -175,7 +176,7 @@ public static partial class ProjectAuthoring
         r.AddComponent<Obstacle>(); rock = SavePrefab(r, "Prefabs/Rock");
 
         var c = New("Crate", null, default, ObstacleLayer); Rend(c, "Sprites/Items/Crate", 4); c.AddComponent<BoxCollider2D>().size = new Vector2(.66f, .66f);
-        var crb = c.AddComponent<Rigidbody2D>(); crb.mass = .5f; crb.interpolation = RigidbodyInterpolation2D.Interpolate; c.AddComponent<Obstacle>(); crate = SavePrefab(c, "Prefabs/Crate");
+        var crb = c.AddComponent<Rigidbody2D>(); crb.mass = .5f; crb.interpolation = RigidbodyInterpolation2D.Interpolate; Set(c.AddComponent<Obstacle>(), "breakEffect", effect, "breakable", true); crate = SavePrefab(c, "Prefabs/Crate");
 
         var f = New("FinishLine", null); var box = f.AddComponent<BoxCollider2D>(); box.isTrigger = true; box.size = new Vector2(.8f, 14); box.offset = new Vector2(0, 5);
         Rend(New("Pole", f.transform, new Vector3(0, -.15f)), "Sprites/Items/FinishPole", 3); Rend(New("Flag", f.transform, new Vector3(.08f, 3.5f)), "Sprites/Items/FinishFlag", 2);
